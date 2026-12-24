@@ -1,0 +1,23 @@
+// A plate with many holes and posts, to see the window keep up while a
+// drawing of it is made: `make drawing-spin` (DrawingProbe).
+@settings(defaultLengthUnit = mm)
+
+Body = body() {
+  outline = sketch(on = XY) {
+    a = line(start = [-100, -100], end = [100, -100])
+    b = line(start = [100, -100], end = [100, 100])
+    c = line(start = [100, 100], end = [-100, 100])
+    d = line(start = [-100, 100], end = [-100, -100])
+  }
+  plate = extrude(outline, length = 10)
+  hole = sketch(on = XY) {
+    c = circle(center = [-90, -90], radius = 3)
+  }
+  bore = extrudeCut(hole, length = 10, reversed = false)
+  grid = linearPattern([bore], instances = 12, spacing = 15, axis = [1, 0, 0], instances2 = 12, spacing2 = 15, axis2 = [0, 1, 0])
+  post = sketch(on = offsetPlane(XY, offset = 10)) {
+    c = circle(center = [-82.5, -82.5], radius = 4)
+  }
+  boss = extrude(post, length = 12)
+  posts = linearPattern([boss], instances = 11, spacing = 15, axis = [1, 0, 0], instances2 = 11, spacing2 = 15, axis2 = [0, 1, 0])
+}

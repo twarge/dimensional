@@ -1,0 +1,7 @@
+@cadmium(version = 1)
+
+Render = render(azimuth = -31.73334deg, elevation = 17.916718deg, roll = 1.2602129deg, zoom = 0.9042282, target = [1.8380425, 2.9092755, 51.082535], fitRadius = 84.33482, orthographic = true, style = visualized, rayTraced = true, size = [2048, 2048])
+
+export(Drawing 2)
+export(Drawing 3, format = svg)
+export(Render)

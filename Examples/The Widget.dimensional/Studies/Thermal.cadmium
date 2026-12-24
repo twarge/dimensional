@@ -1,0 +1,5 @@
+@cadmium(version = 1)
+
+Thermal = thermal(medium = "air", ambient = 25, boundary = surfaces, film = 8, resolution = 128, azimuth = -49.434433deg, elevation = 24.808352deg, roll = -1.3580615deg, zoom = 1.1408175, target = [-13.260652, -5.5833626, 61.479637], fitRadius = 92.284836, orthographic = true, hidden = true) {
+  Heat = heat(Widget Assembly.Widget Screw.Brass Cap, temperature = 100)
+}

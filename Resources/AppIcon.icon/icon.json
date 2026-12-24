@@ -1,0 +1,76 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "extended-srgb:0.70600,0.80400,0.94100,1.00000",
+          "extended-srgb:0.42700,0.59200,0.83900,1.00000"
+        ]
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "extended-srgb:0.10000,0.20000,0.38000,1.00000",
+          "extended-srgb:0.02000,0.05000,0.13000,1.00000"
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "layers": [
+        {
+          "glass": false,
+          "name": "Solid",
+          "image-name-specializations": [
+            {
+              "value": "Solid.png"
+            },
+            {
+              "appearance": "dark",
+              "value": "Solid-Dark.png"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.25
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "glass": false,
+          "name": "Floor",
+          "image-name-specializations": [
+            {
+              "value": "Floor.png"
+            },
+            {
+              "appearance": "dark",
+              "value": "Floor-Dark.png"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.0
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

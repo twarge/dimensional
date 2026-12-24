@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Export options for App Store Connect. `destination: upload` makes
+	     xcodebuild -exportArchive perform the upload itself, so there is no
+	     altool or Transporter step. -->
+	<key>method</key>
+	<string>app-store-connect</string>
+	<key>destination</key>
+	<string>upload</string>
+	<!-- Xcode creates and refreshes the distribution certificate and the App
+	     Store provisioning profile from the App Store Connect API key, so no
+	     profile is stored anywhere. Needs -allowProvisioningUpdates, which the
+	     Makefile passes. -->
+	<key>signingStyle</key>
+	<string>automatic</string>
+	<!-- Keep the CURRENT_PROJECT_VERSION the workflow supplied. -->
+	<key>manageAppVersionAndBuildNumber</key>
+	<false/>
+	<!-- Symbols go to App Store Connect for crash symbolication. -->
+	<key>uploadSymbols</key>
+	<true/>
+	<!-- The team `make archive` signs for (TEAM in the Makefile). -->
+	<key>teamID</key>
+	<string>257KW9ZJFP</string>
+</dict>
+</plist>

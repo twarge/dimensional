@@ -1,0 +1,6 @@
+@cadmium(version = 1)
+
+Stress = stress(resolution = 96, isosurface = true, highest = 0.005, azimuth = -53.699186deg, elevation = 26.763244deg, roll = -2.1042246deg, zoom = 1.4660916, target = [-4.849819, 7.1791534, 76.11421], fitRadius = 84.198845, hidden = true) {
+  Fixture = fixture(Widget Assembly.Wood Base, faces = [Extrude.start], hidden = true)
+  Load = load(Widget Assembly.Main Shaft, faces = [Revolution.e9], force = [-100, 0, 0], hidden = true)
+}

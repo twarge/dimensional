@@ -1,0 +1,15 @@
+aperture = 200 mm
+focal length = 125 mm
+center thickness = 25 mm
+faceplate = 4 mm
+rim = 4 mm
+rib = 3 mm
+cell pitch = 25 mm
+corner radius = 3 mm
+sag = (aperture / 2)^2 / (4 * focal length)
+focus height = center thickness + focal length
+clear aperture = aperture - 2 mm
+cone angle = 2 * atan(clear aperture / (4 * focal length))
+screen height = focus height + 100 mm
+screen size = 1.1 * aperture
+mirror mass = mass of Mirror

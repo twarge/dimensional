@@ -1,0 +1,8 @@
+@cadmium(version = 1)
+
+Drawing = drawing(of = [Body], date = "2026-12-18") {
+  front = view(front)
+  top = view(top)
+  right = view(right)
+  dimetric = view(dimetric)
+}

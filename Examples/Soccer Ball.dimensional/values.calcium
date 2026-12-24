@@ -1,0 +1,8 @@
+ball diameter = 220 mm
+panel thickness = 3 mm
+seam gap = 0.6 mm
+corner round = 3 mm
+seam round = 1.2 mm
+golden = (1 + sqrt(5)) / 2
+hexagon slope = atan(1 / golden^2)
+pentagon slope = atan(2 / golden^2) - hexagon slope

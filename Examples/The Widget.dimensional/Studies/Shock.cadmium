@@ -1,0 +1,5 @@
+@cadmium(version = 1)
+
+Shock = shock(resolution = 48, peak = 50, duration = 11, animates = false, azimuth = -43.3028deg, elevation = 28.296123deg, roll = -0.3717699deg, target = [4.40075, -8.886494, 48.43538], fitRadius = 94.488914, hidden = true) {
+  Fixture = fixture(Widget Assembly.Wood Base, faces = [Extrude.start])
+}

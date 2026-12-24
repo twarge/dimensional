@@ -1,0 +1,5 @@
+@cadmium(version = 1)
+
+Modes = modes(resolution = 48, mode = 2, animates = false, azimuth = -66.47269deg, elevation = 18.77037deg, roll = 1.5989178deg, zoom = 9.23515, target = [13.00642, -0.45337105, 73.87152], fitRadius = 10.553505, hidden = true) {
+  Fixture = fixture(Widget Assembly.Wood Base, faces = [Extrude.start])
+}

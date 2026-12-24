@@ -1,0 +1,22 @@
+# The kernel's C functions as a library for WebAssembly: Kernel/ itself, unchanged. See ../README.md.
+[package]
+name = "dimensional-kernel-web"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+dimensional-kernel = { path = "../../Kernel" }
+
+[workspace]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

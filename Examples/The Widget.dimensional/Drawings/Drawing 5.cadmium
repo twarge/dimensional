@@ -1,0 +1,8 @@
+@cadmium(version = 1)
+
+Drawing 5 = drawing(of = [Widget Assembly.Wood Base], date = "2026-12-20") {
+  front = view(front)
+  top = view(top)
+  right = view(right)
+  dimetric = view(dimetric)
+}

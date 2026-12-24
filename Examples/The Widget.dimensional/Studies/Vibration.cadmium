@@ -1,0 +1,5 @@
+@cadmium(version = 1)
+
+Vibration = vibration(resolution = 48, hidden = true) {
+  Fixture = fixture(Widget Assembly.Wood Base, faces = [Extrude.start])
+}

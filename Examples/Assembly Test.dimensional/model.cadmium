@@ -1,0 +1,54 @@
+@cadmium(version = 1)
+@settings(defaultLengthUnit = mm)
+
+Body = body(material = "aluminum") {
+  Sketch = sketch(on = XZ) {
+    e0 = arc(center = [var 0, var 0], start = [var -10, var 0], end = [var 10, var 0])
+    e1 = line(start = [var -10, var 0], end = [var -20, var 0])
+    e2 = line(start = [var -20, var 0], end = [var -20, var -20])
+    e3 = line(start = [var -20, var -20], end = [var 20, var -20])
+    e4 = line(start = [var 20, var -20], end = [var 20, var 0])
+    e5 = line(start = [var 20, var 0], end = [var 10, var 0])
+    coincident([e0.center, ORIGIN])
+    coincident([e0.start, X])
+    coincident([e1.start, e0.start])
+    coincident([e1.end, X])
+    coincident([e2.start, e1.end])
+    vertical(e2)
+    coincident([e3.start, e2.end])
+    horizontal(e3)
+    coincident([e4.start, e3.end])
+    coincident([e4.end, X])
+    vertical(e4)
+    coincident([e5.start, e4.end])
+    coincident([e5.end, e0.end])
+    horizontal(e5)
+    equalLength([e1, e5])
+    radius(e0, 10)
+    distance(e3, 40, labelOffset = [-19.70545, -8.501628])
+    distance(e2, 20, labelOffset = [-3.09825, 0])
+  }
+
+  Extrude = extrude(Sketch, length = 40, symmetric = true)
+}
+
+Body 2 = body(position = [0, -7.651469, 0], axis = [0, -1, 0], angle = 9.183052deg, material = "brass") {
+  Sketch001 = sketch(on = XZ) {
+    e0 = arc(center = [var 0, var 0], start = [var -10, var 0], end = [var 0, var -10])
+    e1 = line(start = [var -10, var 0], end = [var 0, var 0])
+    e2 = line(start = [var 0, var 0], end = [var 0, var -10])
+    coincident([e0.center, ORIGIN])
+    coincident([e0.start, X])
+    coincident([e1.start, e0.start])
+    coincident([e1.end, e0.center])
+    coincident([e2.start, e1.end])
+    coincident([e2.end, e0.end])
+    vertical(e2)
+    radius(e0, 10)
+  }
+
+  Extrude001 = extrude(Sketch001, length = 40, symmetric = true)
+}
+
+Coaxial = mateCoaxial([Body 2.Extrude001.e0, Body.Extrude.e0], flipped = false)
+Anchored001 = anchored(Body)

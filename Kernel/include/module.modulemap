@@ -1,0 +1,4 @@
+module DimensionalKernel {
+    header "DimensionalKernel.h"
+    export *
+}

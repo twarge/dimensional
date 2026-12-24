@@ -1,0 +1,5 @@
+build/
+Kernel/target/
+.DS_Store
+xcuserdata/
+.claude/worktrees/

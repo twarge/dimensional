@@ -1,0 +1,83 @@
+@cadmium(version = 1)
+
+Scissor Lift Assembly = part() {
+  Base Rail = body(position = [0, 1.5, 1.5], axis = [1, 0, 0], angle = 90.000009deg, color = "#cccccc") {
+    Sketch = sketch(on = XY, color = "#cccccc") {
+      e0 = arc(center = [var -50, var 0], start = [var -50, var 5], end = [var -50, var -5])
+      e1 = arc(center = [var 50, var 0], start = [var 50, var -5], end = [var 50, var 5])
+      e2 = line(start = [var -50, var 5], end = [var 50, var 5])
+      e3 = line(start = [var -50, var -5], end = [var 50, var -5])
+      e4 = arc(center = [var -50, var 0], start = [var -50, var 2], end = [var -50, var -2])
+      e5 = arc(center = [var 42, var 0], start = [var 42, var -2], end = [var 42, var 2])
+      e6 = line(start = [var -50, var 2], end = [var 42, var 2])
+      e7 = line(start = [var -50, var -2], end = [var 42, var -2])
+      e8 = circle(center = [var 50, var 0], radius = var 2)
+      tangent([e0.start, e2.start])
+      tangent([e0.end, e3.start])
+      tangent([e1.end, e2.end])
+      tangent([e1.start, e3.end])
+      equalRadius([e0, e1])
+      coincident([e0.center, X])
+      symmetric([e0.center, e1.center], about = ORIGIN)
+      horizontalDistance([e0.center, e1.center], 100)
+      verticalDistance([e0.end, e0.start], 10, labelOffset = [-3.88882, -8.809062])
+      tangent([e4.start, e6.start])
+      tangent([e4.end, e7.start])
+      tangent([e5.end, e6.end])
+      tangent([e5.start, e7.end])
+      equalRadius([e4, e5])
+      horizontal(e7)
+      coincident([e4.center, e0.center])
+      distance([e4.start, e4.end], 4)
+      coincident([e8.center, e1.center])
+      diameter(e8, 4)
+      horizontalDistance([e5.center, e1.center], 8)
+    }
+
+    Pad = extrude(Sketch, length = 3, symmetric = true)
+  }
+
+  Arm 1 = body(position = [10.030567, 2.999995, 31.540713], axis = [-0.904255, -0.30193, -0.30193], angle = 95.756765deg, color = "#cccccc") {
+    Sketch001 = sketch(on = XY, color = "#cccccc") {
+      e0 = arc(center = [var -50, var 0], start = [var -50, var 5], end = [var -50, var -5])
+      e1 = arc(center = [var 50, var 0], start = [var 50, var -5], end = [var 50, var 5])
+      e2 = line(start = [var -50, var 5], end = [var 50, var 5])
+      e3 = line(start = [var -50, var -5], end = [var 50, var -5])
+      e4 = circle(center = [var -50, var 0], radius = var 2)
+      e5 = circle(center = [var 0, var 0], radius = var 2)
+      tangent([e0.start, e2.start])
+      tangent([e0.end, e3.start])
+      tangent([e1.end, e2.end])
+      tangent([e1.start, e3.end])
+      equalRadius([e0, e1])
+      horizontal(e2)
+      symmetric([e0.center, e1.center], about = ORIGIN)
+      coincident([e4.center, e0.center])
+      coincident([e5.center, ORIGIN])
+      equalRadius([e4, e5])
+      verticalDistance([e3.start, e0.start], 10, labelOffset = [-5.077605, 0])
+      diameter(e4, 4, labelOffset = [-5.071358, -12.662898])
+    }
+
+    Pad001 = extrude(Sketch001, length = 3)
+  }
+
+  Pin 1 = body(position = [-29.938866, 7.632529, 1.500001], axis = [-0.588812, 0.571533, -0.571533], angle = 240.980183deg, color = "#cccccc") {
+    Sketch002 = sketch(on = XY, color = "#cccccc") {
+      e0 = circle(center = [var 0, var 0], radius = var 1.5)
+      coincident([e0.center, ORIGIN])
+      diameter(e0, 3)
+    }
+
+    Pad002 = extrude(Sketch002, length = 9)
+  }
+
+  Arm 2 = instance(Arm 1.Pad001, position = [10.030567, -3.000005, 31.540712], axis = [-0.229785, -0.688186, -0.688186], angle = 154.117915deg)
+  Anchored = anchored(Base Rail)
+  Coaxial = mateCoaxial([Base Rail.Pad.e8, through(Arm 2, Arm 1.Pad001.e4)], flipped = true)
+  Touching = mateTouching([Base Rail.Pad.end, through(Arm 2, Arm 1.Pad001.end)])
+  Coaxial 2 = mateCoaxial([Arm 1.Pad001.e5, through(Arm 2, Arm 1.Pad001.e5)], flipped = false)
+  Touching 2 = mateTouching([Base Rail.Pad.start, Arm 1.Pad001.start])
+  Tangent = mateTangent([Base Rail.Pad.e7, Arm 1.Pad001.e4])
+  Coaxial 3 = mateCoaxial([Pin 1.Pad002.e0, Arm 1.Pad001.e4], flipped = true)
+}

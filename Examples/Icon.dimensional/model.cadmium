@@ -1,0 +1,11 @@
+@cadmium(version = 1)
+@settings(defaultLengthUnit = mm)
+
+Body = body(material = "aluminum") {
+  Box = box(length = var 100 <= overall, width = var 100 <= overall, height = var 100 <= overall)
+  Cylinder = cylinder(radius = var 30 <= holes/2, height = var 100 <= overall, union = false)
+  Sphere = sphere(radius = var 100 <= overall, position = [var 50 <= overall/2, var -50 <= -overall/2, var 50 <= overall/2], union = false, hidden = true)
+  Cylinder 2 = instance(Cylinder, axis = [0, 1, 0], angle = 90deg, hidden = true)
+  Cylinder 3 = instance(Cylinder, axis = [1, 0, 0], angle = 90deg, hidden = true)
+  Cut = cut([Cylinder, Sphere, Cylinder 2, Cylinder 3])
+}

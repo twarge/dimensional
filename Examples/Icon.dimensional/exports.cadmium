@@ -1,0 +1,5 @@
+@cadmium(version = 1)
+
+Render = render(azimuth = 33.882858deg, elevation = 19.970942deg, roll = -1.3505082deg, zoom = 1.155684, target = [-0.09368461, -0.4126578, -0.34940425], style = visualized, rayTraced = true, dark = true, size = [1920, 1280], fieldOfView = 22.337852deg)
+
+export(Render)

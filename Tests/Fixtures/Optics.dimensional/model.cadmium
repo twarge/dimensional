@@ -1,0 +1,18 @@
+// A simple optical system on a bench along X: a point source, an aperture
+// stop, a biconvex N-BK7 singlet and a detector at the image. The numbers
+// that set it up are the named values beside this file: change the object
+// distance or a radius and the detector moves itself to the new focus.
+// Each source's cone is a little wider than the stop, so its outer ring of
+// rays ends on the stop.
+@cadmium(version = 1)
+@settings(defaultLengthUnit = mm)
+
+Lens = lens(front = var 51.5 <= front radius, back = var -51.5 <= back radius, thickness = var 5.3 <= lens thickness, diameter = var 25.4 <= lens diameter, material = "glass", axis = [0, 1, 0], angle = 90deg)
+Body = body(material = "black delrin") {
+  StopPlate = cylinder(radius = 20, height = 1, position = [-1.5, 0, 0], axis = [0, 1, 0], angle = 90deg)
+  StopHole = cylinder(radius = var 8 <= stop diameter / 2, height = 1, position = [-1.5, 0, 0], axis = [0, 1, 0], angle = 90deg, union = false)
+  Aperture Stop = cut(StopHole)
+}
+On Axis = lightSource(shape = point, halfAngle = 5deg, rays = 61, wavelength = [587.6, 486.1, 656.3], position = [var -100 <= -object distance, 0, 0], axis = [0, 1, 0], angle = 90deg)
+Off Axis = lightSource(shape = point, halfAngle = 5deg, rays = 61, wavelength = 587.6, position = [var -100 <= -object distance, 0, var 3 <= field height], axis = [0, 1, 0], angle = 90deg)
+Image Plane = detector(width = 16, height = 16, focus = follow, position = [100, 0, 0], axis = [0, 1, 0], angle = 90deg)

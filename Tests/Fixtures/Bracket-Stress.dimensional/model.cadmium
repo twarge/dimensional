@@ -1,0 +1,17 @@
+// An aluminium bracket bolted down through two holes, with 200 N pushing on the
+// top of its upright arm: how hard is it stressed, and how far does it bend?
+// Worked by hand in docs/design/stress.md.
+@settings(defaultLengthUnit = mm)
+
+Bracket = body(material = "aluminum") {
+  Base = box(length = 60, width = 50, height = 6, position = [30, 25, 3])
+  Arm = box(length = 12, width = 20, height = 80, position = [30, 25, 46], union = false)
+  Joined = union(Arm)
+  Bolt1 = cylinder(radius = 3.3, height = 10, position = [12, 25, 3], union = false)
+  Bolt2 = cylinder(radius = 3.3, height = 10, position = [48, 25, 3], union = false)
+  Holes = cut([Bolt1, Bolt2])
+}
+Study = stress(resolution = 96) {
+  Anchored = fixture(Bracket, faces = [Bolt1.side, Bolt2.side])
+  Force = load(Bracket, faces = [Arm.end], force = [-200, 0, 0])
+}

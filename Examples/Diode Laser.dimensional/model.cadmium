@@ -1,0 +1,7 @@
+@cadmium(version = 1)
+@settings(defaultLengthUnit = mm)
+
+Fast-Axis Lens = cylinderLens(back = -11.653, backConic = -0.541, backAspheric = [7.5260568e-6, 7.2065825e-8, 2.7040888e-10, 5.5002321e-13], thickness = 6, height = 18, length = 18, position = [var 11.912 <= fast lens position, 0, 0], axis = [0, 1, 0], angle = 90deg, material = "S-LAH64")
+Slow-Axis Lens = cylinderLens(back = -39.07, thickness = 5.12, height = 25.4, length = 28, along = X, position = [var 73.724 <= slow lens position, 0, 0], axis = [0, 1, 0], angle = 90deg, material = "glass")
+Diode = lightSource(shape = bar, fastAngle = var 30deg <= fast axis divergence, slowAngle = var 8deg <= slow axis divergence, stripe = var 0.105 <= stripe width, rays = 1000, pattern = even, wavelength = 976, axis = [0, 1, 0], angle = 90deg)
+Target = detector(width = 24, height = 24, position = [var 100 <= target distance, 0, 0], axis = [0, 1, 0], angle = 90deg)

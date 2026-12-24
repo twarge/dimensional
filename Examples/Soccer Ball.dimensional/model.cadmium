@@ -1,0 +1,62 @@
+@cadmium(version = 1)
+@settings(defaultLengthUnit = mm)
+
+Pentagon = body(axis = [1, 0, 0], angle = -31.717474deg, color = "#1c1c1e") {
+  Outline = sketch(on = offsetPlane(XY, offset = 20)) {
+    pentagon = polygon(sides = 5, center = [0, 0], radius = 6.93894, angle = -90deg)
+    coincident([pentagon.center, ORIGIN])
+    horizontal(pentagon_side2)
+    distance([pentagon.center, pentagon_side2], var 5.61372 <= 20 mm * tan(pentagon slope) - seam gap / 2)
+  }
+
+  Pyramid = extrude(Outline, length = var 110 <= ball diameter / 2, taper = var 16.472211deg <= pentagon slope)
+  Note = note("One of twelve pentagons: a pyramid from the ball's middle, trimmed between two spheres and rounded once, then shown twelve times by the patterns below.")
+
+  Corners = fillet(radius = var 3 <= corner round, edges = [
+    edge(Pyramid.pentagon_side0, Pyramid.pentagon_side1),
+    edge(Pyramid.pentagon_side1, Pyramid.pentagon_side2),
+    edge(Pyramid.pentagon_side2, Pyramid.pentagon_side3),
+    edge(Pyramid.pentagon_side3, Pyramid.pentagon_side4),
+    edge(Pyramid.pentagon_side4, Pyramid.pentagon_side0),
+  ])
+
+  Outside = sphere(radius = var 110 <= ball diameter / 2, union = false)
+  Trimmed = intersect(Outside)
+  Inside = sphere(radius = var 107 <= ball diameter / 2 - panel thickness, union = false)
+  Hollowed = cut(Inside)
+  Seam = fillet(radius = var 1.2 <= seam round, faces = [Outside.skin])
+}
+
+Hexagon = body(axis = [1, 0, 0], angle = -69.094843deg, color = "#f4f4f2") {
+  Outline = sketch(on = offsetPlane(XY, offset = 20)) {
+    hexagon = polygon(sides = 6, center = [0, 0], radius = 8.474717)
+    coincident([hexagon.center, ORIGIN])
+    horizontal(hexagon_side1)
+    distance([hexagon.center, hexagon_side1], var 7.33932 <= 20 mm * tan(hexagon slope) - seam gap / 2)
+  }
+
+  Pyramid = extrude(Outline, length = var 110 <= ball diameter / 2, taper = var 20.905157deg <= hexagon slope)
+  Note = note("One of twenty hexagons, made as the pentagon is.")
+
+  Corners = fillet(radius = var 3 <= corner round, edges = [
+    edge(Pyramid.hexagon_side0, Pyramid.hexagon_side1),
+    edge(Pyramid.hexagon_side1, Pyramid.hexagon_side2),
+    edge(Pyramid.hexagon_side2, Pyramid.hexagon_side3),
+    edge(Pyramid.hexagon_side3, Pyramid.hexagon_side4),
+    edge(Pyramid.hexagon_side4, Pyramid.hexagon_side5),
+    edge(Pyramid.hexagon_side5, Pyramid.hexagon_side0),
+  ])
+
+  Outside = sphere(radius = var 110 <= ball diameter / 2, union = false)
+  Trimmed = intersect(Outside)
+  Inside = sphere(radius = var 107 <= ball diameter / 2 - panel thickness, union = false)
+  Hollowed = cut(Inside)
+  Seam = fillet(radius = var 1.2 <= seam round, faces = [Outside.skin])
+}
+
+Three Pentagons = circularPattern(Pentagon, instances = 3, axis = [1, 1, 1], center = [0, 0, 0])
+Six Pentagons = circularPattern(Three Pentagons, instances = 2, axis = [0, 0, 1], center = [0, 0, 0])
+Twelve Pentagons = circularPattern(Six Pentagons, instances = 2, axis = [1, 0, 0], center = [0, 0, 0])
+Two Hexagons = circularPattern(Hexagon, instances = 2, axis = [0, 1, 0], center = [0, 0, 0])
+Four Hexagons = circularPattern(Two Hexagons, instances = 2, axis = [1, 0, 0], center = [0, 0, 0])
+Twenty Hexagons = circularPattern(Four Hexagons, instances = 5, axis = [0, 1, 1.618034], center = [0, 0, 0])

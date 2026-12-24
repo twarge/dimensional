@@ -1,0 +1,8 @@
+@cadmium(version = 1)
+
+Drawing = drawing(scale = "1:1", hiddenLines = false, title = "Widget Assembly", date = "2026-12-11") {
+  front = view(front, at = [245.654336, 205.70813])
+  top = view(top, at = [245.654336, 82.608361])
+  isometric = view(dimetric, at = [107.961612, 177.908926])
+  vertical = dimension(vertical, on = top, between = [edge(Widget Assembly.Wood Base.Extrude.e3, Widget Assembly.Wood Base.Chamfer 2.bevel_Extrude_e3_Extrude_end)], labelOffset = [-61.945095, 3.288115])
+}

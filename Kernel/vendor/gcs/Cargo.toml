@@ -1,0 +1,24 @@
+# gcs, the geometric constraint solver of https://github.com/cad-rs/gcs, as
+# it was at commit ca9105f0311243a523dfb3b7ae304f252058ecd6 (2026-12-21,
+# version 0.6.0): its library sources and licenses, and nothing else. Its
+# tests, benchmarks, tools and bindings for other languages are left out, and
+# this manifest is cut down to match. See VENDORED.md.
+[package]
+name = "gcs"
+version = "0.6.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+description = "Standalone geometric constraint solver (GCS): 2D sketch, 3D geometric, and 3D rigid-pose constraint systems over one Newton-Raphson least-squares core"
+repository = "https://github.com/cad-rs/gcs"
+publish = false
+
+[dependencies]
+glam = "0.29"
+
+# The features this manifest leaves out are still named in the sources.
+[lints.rust]
+unexpected_cfgs = "allow"
+
+[lints.clippy]
+needless_range_loop = "allow"

@@ -1,0 +1,13 @@
+# Singlet
+
+A biconvex lens of crown glass images a point in front of it onto the
+detector, which follows the focus. A second point, off the axis, shows
+the image upside down and how large it is.
+
+    object distance = 100 mm
+    front radius    = 51.5 mm
+    back radius     = -front radius
+    lens thickness  = 5.3 mm
+    lens diameter   = 25.4 mm
+    stop diameter   = 16 mm
+    field height    = 3 mm

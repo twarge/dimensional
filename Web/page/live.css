@@ -1,0 +1,95 @@
+/* SPDX-License-Identifier: Apache-2.0
+   Copyright 2026 Twarge LLC
+
+   The live examples (live.js), in the colors of the page they are on, light and dark. */
+
+.live, .live-models, .live-licenses {
+  color-scheme: light dark;
+  --live-edge: light-dark(#d9dce1, #34405a);
+  --live-ground: light-dark(#ececec, #1f1f1f);
+  --live-paper: var(--code-background, light-dark(#f2f3f5, #121823));
+  --live-soft: light-dark(#6b7078, #96a2b4);
+  --live-bad: light-dark(#b3261e, #ff8a80);
+  font-family: system-ui, sans-serif;
+}
+.live {
+  display: grid; grid-template: "text view" minmax(15em, auto) / minmax(0, 1fr) minmax(0, 1fr);
+  margin: 1em 0; border: 1px solid var(--live-edge); border-radius: 0.6em; overflow: hidden; background: var(--live-paper);
+}
+.live [hidden], .live[hidden], .live-models [hidden] { display: none !important; }
+.live pre { margin: 0; padding: 0.8em 1em; background: none; border-radius: 0; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.live > pre, .live > picture, .live > img { grid-column: 1 / -1; }
+.live > picture img, .live > img { display: block; width: 100%; height: auto; margin: 0; }
+
+.live-text { grid-area: text; display: flex; flex-direction: column; min-width: 0; max-height: 27em; }
+.live-edit { flex: 1; overflow: auto; min-height: 0; }
+.live-edit > div { position: relative; width: max-content; min-width: 100%; min-height: 100%; }
+.live-edit textarea {
+  position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; margin: 0; padding: 0.8em 1em; border: 0; outline: 0; resize: none;
+  overflow: hidden; background: none; color: transparent; caret-color: light-dark(#000, #fff); white-space: pre; tab-size: 2;
+  font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.live-edit textarea::selection { background: light-dark(#a9cdf7, #35557c); color: transparent; }
+.live-edit pre { white-space: pre; tab-size: 2; overflow: visible; color: light-dark(#1d1d1f, #e5e5e7); }
+.live-text:focus-within { box-shadow: inset 0 0 0 2px light-dark(#7fb0ec, #3f6ea8); }
+.live-edit mark { display: inline-block; min-width: 100%; color: inherit; background: light-dark(#fbd9d6, #532420); }
+.live .comment { color: light-dark(#5d7288, #8fa6bd); } .live .string { color: light-dark(#8a5a00, #e0b15a); }
+.live .number { color: light-dark(#0b5cbb, #6db3ff); } .live .word, .live .at { color: light-dark(#8a3fc9, #c38bff); }
+.live .call { color: light-dark(#b3256c, #ff85bd); } .live .name { color: light-dark(#0a6e63, #3fc9b8); }
+.live .label { color: light-dark(#5f646c, #a5afbd); }
+
+.live-view { grid-area: view; position: relative; min-width: 0; background: var(--live-ground); }
+.live-stand, .live-stand > * { position: absolute; inset: 0; }
+.live-stand > canvas { display: block; width: 100%; height: 100%; margin: 0; cursor: grab; outline: 0; }
+.live-stand > canvas:active { cursor: grabbing; }
+.live-stand > canvas:focus { box-shadow: inset 0 0 0 2px light-dark(#7fb0ec, #3f6ea8); clip-path: inset(0); }
+.live-view:has(canvas:focus)::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px light-dark(#7fb0ec, #3f6ea8); }
+.live-stand > img { width: 100%; height: 100%; margin: 0; object-fit: contain; background: #fff; }
+.live-stand > div { overflow: auto; padding: 2.6em 1em 1em; }
+.live-stand table { border-collapse: collapse; font-size: 13px; } .live-stand :is(th, td) { padding: 0.25em 1em 0.25em 0; text-align: left; font-weight: normal; border-bottom: 1px solid var(--live-edge); }
+.live-stand th { color: var(--live-soft); } .live-stand td { font-variant-numeric: tabular-nums; } .live-stand .bad td { color: var(--live-bad); }
+.live-view select {
+  position: absolute; top: 8px; right: 8px; max-width: calc(100% - 16px); font: 12px system-ui; padding: 3px 6px; color: inherit;
+  border: 1px solid var(--live-edge); border-radius: 6px; background: var(--card, light-dark(#fff, #1b2230));
+}
+
+/* Over the foot of the picture, and only while there is something to say, so that the page does not move for it. */
+.live-bar {
+  grid-area: view; align-self: end; z-index: 1; display: flex; align-items: center; gap: 1em; min-height: 30px; padding: 0 0.8em; font-size: 12px;
+  background: color-mix(in srgb, var(--live-paper) 88%, transparent); border-top: 1px solid var(--live-edge);
+}
+.live-bar:has(.live-foot:empty):has(button[hidden]) { display: none; }
+.live-foot { flex: 1; min-width: 0; padding: 6px 0; color: var(--live-soft); overflow-wrap: anywhere; } .live-foot.bad { color: var(--live-bad); }
+.live button { font: inherit; color: inherit; cursor: pointer; }
+.live-bar button { border: 1px solid var(--live-edge); border-radius: 6px; background: none; padding: 2px 9px; }
+.live-tabs { display: flex; gap: 2px; padding: 5px 6px; overflow-x: auto; border-bottom: 1px solid var(--live-edge); font-size: 12px; flex: none; }
+.live-tabs button { border: 0; border-radius: 6px; background: none; padding: 4px 9px; white-space: nowrap; font: inherit; color: inherit; cursor: pointer; }
+.live-tabs button[aria-selected="true"] { background: light-dark(#dfe2e7, #2c374e); }
+
+/* A document to look at first and read second: the model across the page, its text under it. */
+.live-models { margin: 1.2em 0; border: 1px solid var(--live-edge); border-radius: 0.8em; overflow: hidden; background: var(--live-paper); box-shadow: 0 10px 34px rgb(0 0 0 / 0.14); }
+.live-models > .live-tabs { justify-content: center; font-size: 13px; }
+.live-models .live { grid-template: "view" auto "text" auto / minmax(0, 1fr); margin: 0; border: 0; border-radius: 0; }
+.live-models .live-view { aspect-ratio: 16 / 10; } .live-models .live-text { max-height: 21em; border-top: 1px solid var(--live-edge); }
+
+/* The licenses of what is in the engine: a word at the foot, until it is opened. */
+.live-licenses { margin: 1em 0; font-size: 12px; color: var(--live-soft); }
+.live-licenses summary { width: fit-content; cursor: pointer; } .live-licenses summary:hover { text-decoration: underline; }
+.live-licenses > div { max-height: 24em; overflow: auto; margin-top: 0.6em; padding: 0.2em 1em 0.8em; border: 1px solid var(--live-edge); border-radius: 0.6em; }
+.live-licenses table { border-collapse: collapse; font-size: inherit; } .live-licenses :is(th, td) { padding: 0.3em 1.2em 0.3em 0; text-align: left; vertical-align: top; font-weight: normal; border-bottom: 1px solid var(--live-edge); }
+.live-licenses details { margin: 0.3em 0; } .live-licenses pre { margin: 0.4em 0 1em; padding: 0; background: none; font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; }
+
+/* The guide's own pages. */
+.guide-jump { columns: 13em; font-size: 0.85em; } .guide-jump a { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.guide-table { overflow-x: auto; } .guide-table table { border-collapse: collapse; font-size: 0.92em; margin: 0.8em 0; }
+.guide-table :is(th, td) { text-align: left; vertical-align: top; padding: 0.35em 1em 0.35em 0; border-bottom: 1px solid light-dark(#d9dce1, #34405a); }
+.guide-note { font-size: 0.92em; padding: 0.7em 1em; border-radius: 0.6em; background: var(--code-background, light-dark(#f2f3f5, #121823)); }
+.live ~ blockquote, .guide-note ~ blockquote { margin: 1em 0; padding-left: 1em; border-left: 3px solid light-dark(#d9dce1, #34405a); }
+.guide-next { display: flex; justify-content: space-between; margin-top: 2em; }
+
+/* A phone enlarges the page for a text box whose letters are smaller than this. */
+@media (pointer: coarse) { .live-edit pre, .live-edit textarea { font-size: 16px; } }
+@media (max-width: 46em) {
+  .live { grid-template: "view" auto "text" auto / minmax(0, 1fr); }
+  .live-view { aspect-ratio: 4 / 3; } .live-text { border-top: 1px solid var(--live-edge); }
+}

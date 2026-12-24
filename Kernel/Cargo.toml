@@ -1,0 +1,43 @@
+[package]
+name = "dimensional-kernel"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "The C ABI Dimensional reaches the springrep geometry kernel through"
+publish = false
+
+[lib]
+name = "dimensional_kernel"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+# Pinned: a kernel revision changes the geometry a document rebuilds to.
+springrep = { git = "https://github.com/springcraft-ai/springrep", rev = "d51af0b3321f05ec33090e89654f5e88facb90e5" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The calculator behind every number field: arithmetic, functions and units,
+# and the named values (its `host` module). Pinned for the same reason as
+# the kernel: a revision of the calculator can change what a value comes to.
+calcium-core = "=0.4.0"
+# The constraint solver, of sketches (solve.rs) and of mated things
+# (assembly.rs): a copy kept in the tree, for a revision can settle what is
+# under-constrained somewhere else, and so that a document goes on opening
+# as it does whatever becomes of the project it is from. See
+# vendor/gcs/VENDORED.md.
+gcs = { path = "vendor/gcs" }
+glam = "0.29"
+
+# The kernel is slow unoptimized (its own manifest says minutes for a blend),
+# so even a debug bridge builds it optimized.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package.springrep]
+opt-level = 3
+
+[profile.dev.package.gcs]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+debug = "line-tables-only"

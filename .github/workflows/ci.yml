@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Build with Xcode 27.2 (installed on the xcode-27 image), the Xcode the app
+# is developed on, so CI compiles against the same SDKs.
+env:
+  DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+
+jobs:
+  test:
+    name: Tests
+    runs-on: xcode-27
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      # springrep is a pinned git dependency and slow to compile; keep what
+      # cargo fetched and built for this lock file.
+      - name: Cache the kernel build
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            Kernel/target
+          key: kernel-tests-${{ runner.os }}-${{ hashFiles('Kernel/Cargo.lock') }}
+          restore-keys: kernel-tests-${{ runner.os }}-
+
+      - name: Kernel tests
+        run: make kernel
+
+      - name: Swift tests
+        run: make test
+
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: xcode-27
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: macOS
+            destination: generic/platform=macOS
+            rust-targets: ""
+          # For a device, not the simulator: a generic simulator build also
+          # wants x86_64, and the kernel is built for arm64 alone.
+          - name: iPadOS
+            destination: generic/platform=iOS
+            rust-targets: aarch64-apple-ios
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      # The project's "Build the springrep kernel" phase cross-compiles the
+      # bridge for an iPad; the runner's rustup needs the target.
+      - name: Install Rust targets
+        if: matrix.rust-targets != ''
+        run: rustup target add ${{ matrix.rust-targets }}
+
+      - name: Cache the kernel build
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            Kernel/target
+          key: kernel-${{ matrix.name }}-${{ runner.os }}-${{ hashFiles('Kernel/Cargo.lock') }}
+          restore-keys: kernel-${{ matrix.name }}-${{ runner.os }}-
+
+      - name: Build
+        run: |
+          xcodebuild build \
+            -project Dimensional.xcodeproj \
+            -scheme Dimensional \
+            -configuration Release \
+            -destination '${{ matrix.destination }}' \
+            CODE_SIGNING_ALLOWED=NO

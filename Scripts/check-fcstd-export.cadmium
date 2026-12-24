@@ -1,0 +1,90 @@
+@cadmium(version = 1)
+
+Plate = body() {
+  outline = sketch(on = XY) {
+    e0 = line(start = [-40, -20], end = [40, -20])
+    e1 = line(start = [40, -20], end = [40, 20])
+    e2 = line(start = [40, 20], end = [-40, 20])
+    e3 = line(start = [-40, 20], end = [-40, -20])
+  }
+  plate = extrude(outline, length = 5)
+  mark = sketch(on = offsetPlane(XY, offset = 5)) {
+    c = circle(center = [25, 10], radius = 3)
+  }
+  boss = extrude(mark, length = 4)
+  twin = mirrorFeatures([boss], origin = [0, 0, 0], normal = [1, 0, 0])
+  low = mirrorFeatures([boss], origin = [0, 2, 0], normal = [0, 1, 0])
+  spot = sketch(on = offsetPlane(XY, offset = 5)) {
+    c = circle(center = [0, 0], radius = 2)
+  }
+  lean = extrude(spot, length = 12, direction = [0, 1, 2])
+  peg = sketch(on = offsetPlane(XY, offset = 5)) {
+    c = circle(center = [-10, 0], radius = 1.5)
+  }
+  reach = extrude(peg, to = { origin = [0, 0, 11], normal = [1, 0, 4] })
+  drill = sketch(on = offsetPlane(XY, offset = 5)) {
+    c = circle(center = [-30, -12], radius = 1)
+    p = point(at = [-30, 12])
+  }
+  bore = hole(drill, diameter = 4, depth = 3, point = 118deg, counterbore = { diameter = 7, depth = 1 })
+  rows = linearPattern([bore], instances = 3, spacing = 6, axis = [1, 1, 0])
+  slot = sketch(on = XY) {
+    c = circle(center = [30, -12], radius = 2)
+  }
+  through = extrudeCut(slot)
+}
+
+Wheel = body(position = [0, 80, 0]) {
+  rim = sketch(on = XY) {
+    c = circle(center = [0, 0], radius = 20)
+  }
+  disc = extrude(rim, length = 4)
+  stud = sketch(on = offsetPlane(XY, offset = 4)) {
+    c = circle(center = [14, 0], radius = 2)
+  }
+  post = extrude(stud, length = 3)
+  ring = circularPattern([post], instances = 6, axis = [0, 0, 1], center = [0, 0, 0])
+  nick = sketch(on = XY) {
+    c = circle(center = [-8, 0], radius = 1.5)
+  }
+  hollow = extrudeCut(nick, length = 2, reversed = false)
+  back = linearPattern([hollow], instances = 2, spacing = 16, axis = [1, 0, 0])
+}
+
+Rod = body(position = [80, 0, 0]) {
+  rod = cylinder(radius = 5, height = 30, position = [0, 0, 15])
+  vee = sketch(on = XZ) {
+    a = line(start = [4.5, 1], end = [3.4, 1.5])
+    b = line(start = [3.4, 1.5], end = [4.5, 2])
+    c = line(start = [4.5, 2], end = [4.5, 1])
+  }
+  groove = revolveCut(vee, axis = Y, angle = 360deg)
+  cut = sketch(on = XZ) {
+    a = line(start = [5.5, 6], end = [4, 6.6])
+    b = line(start = [4, 6.6], end = [5.5, 7.2])
+    c = line(start = [5.5, 7.2], end = [5.5, 6])
+  }
+  thread = helixCut(cut, axis = Y, pitch = 3, turns = 3)
+}
+
+Spindle = body(position = [80, 80, 0]) {
+  base = sketch(on = XY) {
+    c = circle(center = [10, 0], radius = 3)
+  }
+  pin = extrude(base, length = 8)
+  profile = sketch(on = XZ) {
+    a = line(start = [12, 2], end = [13, 2])
+    b = line(start = [13, 2], end = [13, 3])
+    c = line(start = [13, 3], end = [12, 3])
+    d = line(start = [12, 3], end = [12, 2])
+  }
+  collar = revolve(profile, axis = { origin = [10, 0, 0], direction = [0, 0, 1] }, angle = 270deg)
+}
+
+Knob = body(position = [-80, 0, 0]) {
+  knob = box(length = 20, width = 20, height = 10, position = [0, 0, 5])
+  post = cylinder(radius = 3, height = 10, position = [0, 0, 15], union = false)
+  dent = sphere(radius = 4, position = [10, 0, 10], union = false)
+  joined = union(post)
+  dimpled = cut(dent)
+}

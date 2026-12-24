@@ -1,0 +1,266 @@
+@cadmium(version = 1)
+
+Widget Assembly = part(values = "Values/Widget Assembly.calcium") {
+  Metal Base = body(material = "aluminum") {
+    Sketch = sketch(on = offsetPlane(XY, offset = 20)) {
+      e0 = line(start = [var -38.1, var -38.1], end = [var 38.1, var -38.1])
+      e1 = line(start = [var 38.1, var -38.1], end = [var 38.1, var 38.1])
+      e2 = line(start = [var 38.1, var 38.1], end = [var -38.1, var 38.1])
+      e3 = line(start = [var -38.1, var 38.1], end = [var -38.1, var -38.1])
+      e4 = point(at = [var 0, var 0], construction = true)
+      coincident([e0.end, e1.start])
+      coincident([e1.end, e2.start])
+      coincident([e2.end, e3.start])
+      coincident([e3.end, e0.start])
+      horizontal(e0)
+      horizontal(e2)
+      vertical(e1)
+      vertical(e3)
+      symmetric([e0.start, e2.start], about = e4)
+      coincident([e4, ORIGIN])
+      equalLength([e1, e2])
+      distance(e2, var 76.2 <= metal base size)
+    }
+
+    Extrude = extrude(Sketch, length = var 6 <= metal base thickness)
+
+    Chamfer = chamfer(length = 3.125, edges = [
+      edge(Extrude.end, Extrude.e3),
+      edge(Extrude.end, Extrude.e0),
+      edge(Extrude.end, Extrude.e1),
+      edge(Extrude.end, Extrude.e2),
+    ])
+
+    Sketch 2 = sketch(on = Extrude.end) {
+      e0 = circle(center = [var -28.575, var 28.575], radius = var 1.7)
+      e1 = circle(center = [var 28.575, var 28.575], radius = var 1.7)
+      e2 = circle(center = [var 28.575, var -28.575], radius = var 1.7)
+      e3 = circle(center = [var -28.575, var -28.575], radius = var 1.7)
+      e4 = line(start = [var -28.575, var -28.575], end = [var 28.575, var -28.575], construction = true)
+      e5 = line(start = [var 28.575, var -28.575], end = [var 28.575, var 28.575], construction = true)
+      e6 = line(start = [var 28.575, var 28.575], end = [var -28.575, var 28.575], construction = true)
+      e7 = line(start = [var -28.575, var 28.575], end = [var -28.575, var -28.575], construction = true)
+      e8 = point(at = [var 0, var 0], construction = true)
+      coincident([e4.end, e5.start])
+      coincident([e5.end, e6.start])
+      coincident([e6.end, e7.start])
+      coincident([e7.end, e4.start])
+      horizontal(e4)
+      horizontal(e6)
+      vertical(e5)
+      vertical(e7)
+      symmetric([e4.start, e6.start], about = e8)
+      coincident([e8, ORIGIN])
+      coincident([e7.start, e0.center])
+      coincident([e6.start, e1.center])
+      coincident([e5.start, e2.center])
+      coincident([e3.center, e7.end])
+      distance(e6, var 57.15 <= wood base screw spacing)
+      equalLength([e5, e6])
+      equalRadius([e0, e1])
+      equalRadius([e1, e2])
+      equalRadius([e2, e3])
+      diameter(e0, 3.4)
+    }
+
+    Hole = hole(Sketch 2, diameter = 3.4, extent = throughAll)
+    Hole 2 = hole(Turned Base.Sketch 2, depth = 6, start = entry, point = 118deg, thread = { size = "#4-40 UNC", class = "2B", depth = 4.3 }, diameter = var 2.2606)
+  }
+
+  Turned Base = body(position = [0, 0, 26], material = "aluminum") {
+    Sketch = sketch(on = Metal Base.Extrude.end, hidden = true) {
+      e0 = circle(center = [var 0, var 0], radius = var 28.6)
+      e1 = circle(center = [var 0, var 0], radius = var 9.5)
+      coincident([e0.center, ORIGIN])
+      diameter(e0, var 57.2 <= metal base round)
+      coincident([e1.center, e0.center])
+      diameter(e1, var 19 <= cryogenic mate)
+    }
+
+    Extrude = extrude(Sketch, length = var 6.09 <= turned base thickness, regions = [[e0]])
+    Chamfer = chamfer(length = 3, edges = [edge(Extrude.end, Extrude.e0)])
+
+    Sketch 2 = sketch(on = Extrude.end) {
+      e0 = circle(center = [var 0, var 21], radius = var 1.63195)
+      e1 = circle(center = [var -18.186533, var -10.5], radius = var 1.63195, copy = [p0, e0, 1])
+      e2 = circle(center = [var 18.186533, var -10.5], radius = var 1.63195, copy = [p0, e0, 2])
+      p0 = circularPattern([e0], instances = 3)
+      coincident([e0.center, Y])
+      distance([e0.center, X], 42, centerline = true, labelOffset = [-4.031716, 22.225])
+      diameter(e0, 3.2639)
+    }
+
+    Hole = hole(Sketch 2, extent = throughAll, clearance = { size = "#4-40 UNC" }, diameter = var 3.2639)
+  }
+
+  Wood Base = body(position = [0, 0, 0.4], material = "wood") {
+    Sketch = sketch(on = XY) {
+      e0 = line(start = [var -50, var -50], end = [var 50, var -50])
+      e1 = line(start = [var 50, var -50], end = [var 50, var 50])
+      e2 = line(start = [var 50, var 50], end = [var -50, var 50])
+      e3 = line(start = [var -50, var 50], end = [var -50, var -50])
+      e4 = point(at = [var 0, var 0], construction = true)
+      coincident([e0.end, e1.start])
+      coincident([e1.end, e2.start])
+      coincident([e2.end, e3.start])
+      coincident([e3.end, e0.start])
+      horizontal(e0)
+      horizontal(e2)
+      vertical(e1)
+      vertical(e3)
+      equalLength([e0, e1])
+      symmetric([e0.start, e2.start], about = e4)
+      coincident([e4, ORIGIN])
+      distance(e2, var 100 <= wood base size)
+    }
+
+    Extrude = extrude(Sketch, length = var 19.6 <= wood base thickness)
+    Chamfer 2 = chamfer(length = 3, faces = [Extrude.end])
+    Hole 2 = hole(Metal Base.Sketch 2, diameter = 3.4, depth = 10, start = entry)
+  }
+
+  Main Shaft = body(position = [0, 0, 2.09], material = "aluminum") {
+    Sketch = sketch(on = { origin = [0, 0, 30], xAxis = [1, 0, 0], yAxis = [0, 0, 1] }) {
+      e0 = line(start = [var -15.875, var 0], end = [var -9.5, var 0])
+      e1 = line(start = [var -9.5, var 0], end = [var -9.5, var -5])
+      e2 = line(start = [var -9.5, var -5], end = [var 0, var -5])
+      e3 = line(start = [var 0, var -5], end = [var 0, var 0])
+      e4 = line(start = [var 0, var 0], end = [var 0, var 61])
+      e5 = line(start = [var 0, var 61], end = [var -9.5, var 61])
+      e6 = line(start = [var -9.5, var 61], end = [var -9.5, var 55])
+      e7 = line(start = [var -9.5, var 55], end = [var -12.875, var 55])
+      e8 = line(start = [var -12.875, var 55], end = [var -15.875, var 52])
+      e9 = line(start = [var -15.875, var 52], end = [var -15.875, var 0])
+      coincident([e0.start, X])
+      coincident([e0.end, X])
+      coincident([e1.start, e0.end])
+      vertical(e1)
+      coincident([e2.start, e1.end])
+      coincident([e2.end, Y])
+      horizontal(e2)
+      coincident([e3.start, e2.end])
+      coincident([e3.end, ORIGIN])
+      coincident([e4.start, e3.end])
+      coincident([e4.end, Y])
+      coincident([e5.start, e4.end])
+      horizontal(e5)
+      coincident([e6.start, e5.end])
+      vertical(e6)
+      coincident([e7.start, e6.end])
+      coincident([e8.start, e7.end])
+      coincident([e9.start, e8.end])
+      coincident([e9.end, e0.start])
+      vertical(e9)
+      horizontal(e7)
+      distance([e9.end, Y], 31.75, centerline = true, labelOffset = [-5.198608, -8.394904])
+      angle([e9.start, e8.end], 135deg, labelOffset = [-0.426678, 4.638612])
+      verticalDistance([e8.end, e8.start], 3, labelOffset = [-5.573217, -0.269252])
+      verticalDistance(e7.end, 55, labelOffset = [-23.810926, 3.195136])
+      distance(e6, 6, labelOffset = [-17.491908, 4.631601])
+      distance([e5.end, Y], 19, centerline = true, labelOffset = [11.420407, 6.22261])
+      distance(e1, 5, labelOffset = [10.15752, 0])
+      distance([e1.end, Y], var 19 <= cryogenic mate, centerline = true, labelOffset = [10.13522, -7.478531])
+    }
+
+    Revolution = revolve(Sketch, axis = Y, angle = 360deg)
+
+    Sketch 2 = sketch(on = Revolution.e5) {
+      e0 = point(at = [var 0, var 0])
+      e1 = circle(center = [var 0, var 0], radius = var 5.35813)
+      coincident([e1.center, e0])
+      coincident([e0, ORIGIN])
+      diameter(e1, 10.71626)
+    }
+
+    Hole = hole(Sketch 2, extent = throughAll, point = 118deg, thread = { size = "1/2-13 UNC", class = "2B" }, diameter = var 10.71626)
+  }
+
+  Screws = fasten(Metal Base.Hole, standard = "DIN96", length = 16, material = "brass")
+  Screws 2 = fasten(Turned Base.Hole, head = button, length = 0.4375in, material = "brass")
+
+  Widget Screw = part(position = [0, 0, 100.486519], axis = [0, 0, -1], angle = 34.447965deg, values = "Values/Widget Screw.calcium") {
+    Steel shaft = body(position = [0, 0, 11.75], material = "steel") {
+      Sketch = sketch(on = XY) {
+        e0 = circle(center = [var 0, var 0], radius = var 6.35)
+        coincident([e0.center, ORIGIN])
+        diameter(e0, 12.7)
+      }
+
+      Extrude = extrude(Sketch, length = 6, lengthBehind = 60)
+      Thread = thread(face = Extrude.e0, size = "1/2-13 UNC", length = 50, modeled = true, reversed = true)
+    }
+
+    Brass Cap = body(position = [0, 0, 5.75], material = "brass") {
+      Sketch = sketch(on = XY) {
+        e0 = circle(center = [var 0, var 0], radius = var 9.5)
+        coincident([e0.center, ORIGIN])
+        diameter(e0, var 19 <= cap diameter)
+      }
+
+      Extrude = extrude(Sketch, length = 19)
+
+      Sketch 2 = sketch(on = Extrude.start) {
+        e0 = circle(center = [var 0, var 0], radius = var 6.35)
+        coincident([e0.center, ORIGIN])
+        diameter(e0, 12.7)
+      }
+
+      Extrude 2 = extrudeCut(Sketch 2, length = 12)
+
+      Sketch 3 = sketch(on = offsetPlane(XZ, offset = 9.5)) {
+        e0 = circle(center = [var 0, var 6], radius = var 1.65)
+        coincident([e0.center, Y])
+        verticalDistance(e0.center, 6, labelOffset = [4.302216, 0])
+        diameter(e0, 3.3)
+      }
+
+      Hole = hole(Sketch 3, depth = 6, point = 118deg, countersink = { diameter = 4, angle = 90deg }, thread = { size = "M4x0.7", class = "6H" }, diameter = var 3.3)
+      PolarPattern = circularPattern([Hole], instances = 4, axis = [0, 0, 1], center = [0, 0, 0])
+      Fillet = fillet(radius = 2, faces = [Extrude.end])
+    }
+
+    Handle = body(position = [6.701866, 0, 11.75], material = "brass") {
+      Sketch = sketch(on = XZ) {
+        e0 = line(start = [var 0, var 0], end = [var 0, var 2.385])
+        e1 = line(start = [var 0, var 2.385], end = [var 18.33, var 2.385])
+        e2 = line(start = [var 0, var 0], end = [var 20, var 0])
+        e5 = bspline(poles = [[var 20, var 0], [var 20, var 1.2], [var 19.33, var 2.385], [var 18.33, var 2.385]])
+        coincident([e0.start, ORIGIN])
+        coincident([e0.end, Y])
+        coincident([e1.start, e0.end])
+        horizontal(e1)
+        coincident([e2.start, e0.start])
+        coincident([e2.end, X])
+        distance([e1.end, X], 4.77, centerline = true, labelOffset = [4.6296, -6.535187])
+        distance(e2, 20, labelOffset = [0.852838, 6.492584])
+        coincident([e5.start, e2.end])
+        coincident([e5.end, e1.end])
+        horizontal(e5.leg2)
+        vertical(e5.leg0)
+        distance(e1, 18.33)
+        verticalDistance([e5.start, e5.pole1], 1.2)
+        horizontalDistance([e5.end, e5.pole2], 1)
+      }
+
+      Revolution = revolve(Sketch, axis = X, angle = 360deg)
+      Thread = thread(face = Revolution.e1, size = "#10-24 UNC", length = 3, modeled = true, reversed = true)
+    }
+
+    PolarPattern = circularPattern(Handle, instances = 4, axis = [0, 0, 1], center = [0, 0, 0])
+    Coaxial = mateCoaxial([face(Handle.Revolution.e1, original = true), face(Brass Cap.Hole.e1, Brass Cap.PolarPattern.copy1)], flipped = true)
+    Flush = mateFlush([origin(Handle.Revolution, XZ), XZ])
+    Touching = mateTouching([Steel shaft.Extrude.end, Brass Cap.Extrude 2.start])
+  }
+
+  Touching = mateTouching([Main Shaft.Revolution.e0, Turned Base.Extrude.end])
+  Flush = mateFlush([origin(Main Shaft.Revolution, XZ), XZ])
+  Flush 2 = mateFlush([origin(Main Shaft.Revolution, YZ), YZ])
+  Touching 2 = mateTouching([Metal Base.Extrude.start, Wood Base.Extrude.end])
+  Anchored = anchored(Wood Base)
+  Coaxial = mateCoaxial([origin(Widget Screw, Z), Z], flipped = false)
+  Coaxial 2 = mateCoaxial([origin(Main Shaft.Revolution, Z), Z], flipped = false)
+  Flush 3 = mateFlush([origin(Metal Base.Extrude, XZ), XZ])
+  Coaxial 3 = mateCoaxial([origin(Metal Base.Extrude, Z), Z], flipped = false)
+  Coaxial 4 = mateCoaxial([origin(Turned Base.Extrude, Z), Z], flipped = false)
+  Flush 4 = mateFlush([origin(Turned Base.Extrude, XZ), XZ])
+}

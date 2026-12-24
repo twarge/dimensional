@@ -1,0 +1,23 @@
+# Diode laser
+
+A wide diode laser stands at the origin and shines along X.
+Its fast axis is Z and its slow axis is Y. Two cylinder lenses
+with their flat faces to the diode make the beam 12 mm by 12 mm
+at the target, and nearly parallel.
+Slide a lens by changing its position: where its flat face stands.
+
+The divergences are full widths at half the maximum, as datasheets give them.
+The stripe is wide enough to shine in many modes at once, so its light is
+flat-topped across the slow axis.
+
+    stripe width         = 0.105 mm
+    fast axis divergence = 30 deg
+    slow axis divergence = 8 deg
+    target distance      = 100 mm
+
+The lens for the fast axis is Thorlabs AYL1815, and the one for the
+slow axis is LJ1054L1. To try another, select a lens and click Swap.
+The curve of the first is not a circle, which would spread the steepest rays.
+
+    fast lens position = 11.912 mm
+    slow lens position = 73.724 mm

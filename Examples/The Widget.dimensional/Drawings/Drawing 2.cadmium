@@ -1,0 +1,7 @@
+@cadmium(version = 1)
+
+Drawing 2 = drawing(of = [Widget Assembly.Turned Base], scale = "2:1", ordinates = true, date = "2026-12-11") {
+  front = view(front, at = [249.420919, 217.349958])
+  top = view(top, at = [249.420919, 116.120061])
+  isometric = view(dimetric, at = [104.375934, 166.939244], hiddenLines = true)
+}
