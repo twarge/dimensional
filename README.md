@@ -2,53 +2,39 @@
 
 Dimensional is a free, open-source parametric CAD application for Mac. You can design parts, assemble them, produce dimensioned drawings and simulate how they respond to loads, heat and vibration.
 
-Dimensional uses the [springrep](https://github.com/springcraft-ai/springrep) geometry kernel for extrusions, revolutions, Boolean operations, fillets, chamfers, patterns, threads and sheet metal. It imports FreeCAD, STEP, STL, OBJ and 3MF files and requires macOS 27.
+Dimensional uses the lovely [springrep](https://github.com/springcraft-ai/springrep) geometry kernel for extrusions, revolutions, Boolean operations, fillets, chamfers, patterns, threads, and sheet metal. Sketches and assembly mates are solved using [gcs](https://github.com/cad-rs/gcs). It imports FreeCAD, STEP, STL, OBJ and 3MF files and requires macOS 27.
 
 Choose **File ▸ Open The Widget Demo** to open a copy of the assembly used throughout this guide. On iPad and iPhone, tap **Open Demo Document** on the first screen.
 
 <!-- site: docs/site/models.html -->
 
-You can also [try the Widget, the Assembly Test and the Soccer Ball in your browser](https://twarge.com/dimensional/). Rotate a model, drag a part or edit the source text. The browser uses the same modeling engine as the app.
+You can also [try the Widget, the Assembly Test and the Soccer Ball in your browser](https://twarge.com/dimensional/). Interact and edit the source text live. The browser uses the same modeling engine as the app.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/Dimensional-Visualized-dark.avif">
   <img src="docs/screenshots/Dimensional-Visualized.avif" alt="The Widget in Visualized, each part in its material: the wood base, the aluminum plate, turned base and shaft, and the steel screw with its brass cap, four brass handles and brass screw heads">
 </picture>
 
-## The Widget
-
-The Widget is a small assembly. From the bottom up:
-
-- **Wood Base**, a 10 cm square block of wood with its top edges chamfered
-- **Metal Base**, an aluminum plate held to the wood by four brass DIN 96 wood screws
-- **Turned Base**, a round aluminum flange with three tapped #4-40 holes and brass button-head screws
-- **Main Shaft**, turned from a profile and tapped 1/2-13 down its middle
-- **Widget Screw**, a part of its own: a steel shaft with a modeled 1/2-13 thread, a brass cap with four countersunk M4 holes, and four brass handles
-
-Mates keep the shaft centered on the turned base, the plate seated on the wood and each handle aligned with its hole in the cap. Resize a part and the mated parts move with it.
-
-The same document includes five drawings, six studies and the settings for a ray-traced render.
-
-## The window
+## User interface
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/Dimensional-Model-dark.avif">
   <img src="docs/screenshots/Dimensional-Model.avif" alt="The Widget shaded in the window: its parts and bodies in the history on the left, small pictures of its drawings under them, the tools floating over the model">
 </picture>
 
-The feature history is on the left and the Inspector shows settings for the selected feature on the right. The tools float over the model.
+- Feature history on the left and a feature inspector on the right.
 
-The left rail changes with your selection. With nothing selected, it offers Sketch and Add. Select a sketch to extrude or revolve it, edges to fillet or chamfer them, or two bodies for Boolean operations. Press ⌘F to find a tool by name. The Tools menu lists keyboard shortcuts on both Mac and iPad.
+- Vertical button rails appear on the canvas to provide context-appropriate commands. 
 
-Use **✕** at the top of the rail to exit a sketch, close a drawing or render, or finish a study. To clear the selection, press Escape or ⇧⌘A, or click an empty area of the canvas.
+- History lists each body's features in order, much like FreeCAD's PartDesign. Expand Widget Assembly to see its bodies and the nested Widget Screw part. Expand a sweep to see its sketch. Roll back to intermediate points in the build.
 
-- **History** lists each body's features in order, much like FreeCAD's PartDesign. Expand Widget Assembly to see its bodies and the nested Widget Screw part. Expand a sweep to see its sketch.
-- **Breadcrumbs** show your location above the model, for example `The Widget › Widget Assembly › Main Shaft › Sketch 2`. Click an ancestor to select it. To rename the last item, click it, pause and click again. Toggle the path with View ▸ Breadcrumbs.
-- **Isolate** (⌥⌘I) hides everything except the selected bodies or parts and fits them in the window. Try it on the Widget Screw. Click Exit or press ⌥⌘I again to restore the previous view.
+- Breadcrumbs show your location above the model, for example `The Widget › Widget Assembly › Main Shaft › Sketch 2`. Click an ancestor to select it. To rename the last item, click it, pause and click again. Toggle the path with View ▸ Breadcrumbs.
+
+- Isolate (⌥⌘I) hides everything except the selected bodies or parts and fits them in the window. Try it on the Widget Screw. Click Exit or press ⌥⌘I again to restore the previous view.
 
 ### Moving and assembling parts
 
-Drag a solid to move its body or part. Use the gizmo's arrows and planes to translate the selection or drag an arc to rotate it. Turn on **Snap** in the right rail to align faces, holes and shafts as you drag. Press Return to save the alignment as a mate.
+Drag a solid to move its body or part. Use the translation controls to move a selection accurately. Turn on **Snap** in the right rail to align faces, holes and shafts as you drag. Press Return to save the alignment as a mate.
 
 **Assemble** (A) uses the faces or edges you select on two components. You can also mate a component to an origin plane. The rail previews the proposed mate (*Touching · Lid to Base*) or explains a conflict (*Would conflict with Seat*). Select two or three pairs to create several mates at once. Mates between bodies in the same part belong to that part, even when you're editing a different part.
 
@@ -77,7 +63,7 @@ Select a feature in the sidebar to highlight the surfaces it created. A hole hig
 
 ## Sketching
 
-Dimensional uses [gcs](https://github.com/cad-rs/gcs) to solve sketches with the same constraint terminology as FreeCAD. The Main Shaft starts as a half profile revolved about its centerline. Each handle also starts as a revolved profile, with a B-spline rounding the end.
+Dimensional solves sketches with the same constraint terminology as FreeCAD. The Main Shaft starts as a half profile revolved about its centerline. Each handle also starts as a revolved profile, with a B-spline rounding the end.
 
 Draw lines, polylines, rectangles, center rectangles, circles, arcs, splines, polygons, slots, ellipses and points. The tools support snapping and optional rounded rectangle corners. A polygon or rectangle stays a single statement in the source until an edit splits it. Its segments retain their original names.
 
@@ -202,7 +188,7 @@ Set the sheet thickness, then bend walls up from the edges of the outline. Speci
 
 Choose **File ▸ Import** or drop files anywhere in the window. Dimensional keeps imported STEP and mesh files in the document package. FreeCAD files are translated and not kept.
 
-- **FreeCAD** imports rebuild objects as features in the history. The import report explains which objects translated directly, which required approximations and which were skipped.
+- **FreeCAD** imports rebuild objects as features in the history. The import report explains which objects translated directly, which required approximations, and which were skipped.
 - **STEP** files with multiple solids become parts with one feature per solid. Each solid retains its color.
 - **STL, OBJ and 3MF** imports convert closed meshes to solids and merge coplanar triangles. You can measure, section, draw, cut, join, pattern and mate the result. The mesh must be closed, and no shell can have more than 30,000 face corners. Dimensional refuses anything else. STL and OBJ use the document's length unit unless you specify another in the import statement.
 
@@ -238,11 +224,11 @@ In the Widget package, `model.cadmium` is the main file. The assembly lives in `
 
 The package omits derived geometry, preserves imported STEP files byte for byte and leaves unrelated files alone. Choose **Export as One File** when you need a single text file. In Quick Look, you can rotate the model and preview each drawing.
 
-The [Cadmium guide](https://github.com/twarge/dimensional/blob/main/docs/Cadmium.md) includes tested examples and reference tables for every statement. [Try the examples online](https://twarge.com/dimensional/cadmium/) to see how edits affect the model.
+[Try the examples online](https://twarge.com/dimensional/cadmium/) to see how edits affect the model. The [Cadmium guide](https://github.com/twarge/dimensional/blob/main/docs/Cadmium.md) includes tested examples and reference tables for every statement. 
 
 ## iPad and iPhone
 
-On iPad, the history sits beside the model and the tools float over it, as on the Mac. Apple Pencil selects, draws and drags without moving the view. On iPhone, the model and the history each fill the screen, and the details of what you pick come up in a sheet.
+On iPad, Apple Pencil is supported for edits. On iPhone the complete feature set is also present. 
 
 <div style="display:flex; flex-wrap:wrap; gap:1.5em; justify-content:center; align-items:flex-end; margin:1.5em 0;">
   <div style="flex:16 1 16em; max-width:24em;">
