@@ -349,6 +349,14 @@
         { "path": "Assets.xcassets", "target-membership": [ "Dimensional/resources" ] },
         { "path": "AppIcon.icon", "target-membership": [ "Dimensional/resources" ] },
         { "path": "Acknowledgments.txt", "target-membership": [ "Dimensional/resources" ] },
+        {
+          "path": "PrivacyInfo.xcprivacy",
+          "target-membership": [
+            "Dimensional/resources",
+            "DimensionalPreview/resources",
+            "DimensionalThumbnail/resources",
+          ],
+        },
       ],
     }, {
       "kind": "group",
@@ -648,6 +656,7 @@
       "build-phases": [
         "compile-sources",
         "frameworks",
+        "resources",
       ],
       "build-settings": {
         "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": "Resources/QuickLook.entitlements",
@@ -688,6 +697,7 @@
       "build-phases": [
         "compile-sources",
         "frameworks",
+        "resources",
       ],
       "build-settings": {
         "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": "Resources/QuickLook.entitlements",

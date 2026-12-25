@@ -1,9 +1,9 @@
 name: App Store
 
-# Archives the Mac app and uploads it to App Store Connect (TestFlight /
-# review). Run it manually from the Actions tab, or push a version tag like
-# v0.2. Mirrors calcium's appstore.yml; the deltas are at the end of this
-# comment.
+# Archives the Mac app and the iPhone and iPad app and uploads both to App
+# Store Connect (TestFlight / review). Run it manually from the Actions tab,
+# or push a version tag like v0.2. Mirrors calcium's appstore.yml; the deltas
+# are at the end of this comment.
 #
 # Required repository secrets (Settings → Secrets and variables → Actions):
 #   ASC_KEY_ID     App Store Connect API key ID
@@ -22,10 +22,6 @@ name: App Store
 # it takes no Mac build that is not above the last, in any version.
 #
 # Dimensional deltas from calcium:
-# - macOS only. The iPad build runs in the simulator but the port is not
-#   finished (README, "Not yet"); when it is, add an iPadOS leg to the matrix
-#   (destination generic/platform=iOS, asc_platform IOS, rust target
-#   aarch64-apple-ios) and give `make archive` entitlements for that platform.
 # - The project signs ad hoc for development, so the store's signing (team,
 #   automatic style, the App Sandbox entitlements) is passed by `make archive`
 #   rather than read from the project. The team is TEAM in the Makefile.
@@ -76,6 +72,13 @@ jobs:
             archive: build/AppStore/Dimensional-macOS.xcarchive
             asc_platform: MAC_OS
             rust-targets: ""
+          # The iPhone and iPad app, one build for both. Named as in ci.yml,
+          # so that it finds the kernel that workflow built and cached.
+          - name: iOS
+            platform: iOS
+            archive: build/AppStore/Dimensional-iOS.xcarchive
+            asc_platform: IOS
+            rust-targets: aarch64-apple-ios
     steps:
       - uses: actions/checkout@v7
 

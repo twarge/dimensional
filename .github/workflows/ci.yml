@@ -58,9 +58,10 @@ jobs:
           - name: macOS
             destination: generic/platform=macOS
             rust-targets: ""
-          # For a device, not the simulator: a generic simulator build also
-          # wants x86_64, and the kernel is built for arm64 alone.
-          - name: iPadOS
+          # The iPhone and iPad app, one build for both. For a device, not the
+          # simulator: a generic simulator build also wants x86_64, and the
+          # kernel is built for arm64 alone.
+          - name: iOS
             destination: generic/platform=iOS
             rust-targets: aarch64-apple-ios
     steps:
@@ -70,7 +71,7 @@ jobs:
         run: xcodebuild -version
 
       # The project's "Build the springrep kernel" phase cross-compiles the
-      # bridge for an iPad; the runner's rustup needs the target.
+      # bridge for iOS; the runner's rustup needs the target.
       - name: Install Rust targets
         if: matrix.rust-targets != ''
         run: rustup target add ${{ matrix.rust-targets }}
