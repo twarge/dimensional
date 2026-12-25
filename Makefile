@@ -70,7 +70,7 @@ DEFINE ?=
 DEFINES := $(if $(strip $(DEFINE)),OTHER_SWIFT_FLAGS='$(addprefix -D,$(DEFINE))')
 XCODEBUILD := xcodebuild -project Dimensional.xcodeproj -scheme Dimensional -destination 'platform=macOS,arch=arm64' -derivedDataPath $(DERIVED) -quiet $(UNSANDBOXED) $(DEFINES)
 
-.PHONY: kernel app test spin drag drawing-spin export export-check fcstd-check mcp-check docs-check web web-guide mcp run probe clean release sandboxed notarize ipad icon symbols notices notices-check screenshots archive upload print-team print-bundle-id
+.PHONY: kernel app test spin drag drawing-spin export export-check fcstd-check mcp-check docs-check web web-guide mcp run probe clean release sandboxed notarize ipad icon symbols notices notices-check screenshots profile archive upload print-team print-bundle-id
 
 IPAD ?= iPad Pro 11-inch (M5)
 
@@ -228,7 +228,22 @@ XCODE_FLAGS    ?=
 VERSION        ?=
 BUILD_NUMBER   ?=
 
-archive:
+# The profile the two Quick Look extensions share on an iPhone or iPad, had
+# before the archive asks for it. They are entitled to nothing there, so both
+# are signed with the team's wildcard profile; on a machine without it, as a
+# CI runner is, the archive had it made once for each, and the second took
+# away the file the first was to be signed with ("Build input file cannot be
+# found: ….mobileprovision"). One application of nothing, under the name of
+# one of them, has it made once, and the archive finds it.
+profile:
+	xcodebuild build \
+		-project Scripts/profile/Profile.xcodeproj -target Profile -sdk iphoneos \
+		SYMROOT='$(CURDIR)/build/AppStore/profile' OBJROOT='$(CURDIR)/build/AppStore/profile/obj' \
+		$(STORE_SIGNING) \
+		$(PROVISIONING) \
+		$(XCODE_FLAGS)
+
+archive: $(if $(filter iOS,$(PLATFORM)),profile)
 	xcodebuild archive \
 		-project Dimensional.xcodeproj -scheme Dimensional -configuration Release \
 		-destination 'generic/platform=$(PLATFORM)' \

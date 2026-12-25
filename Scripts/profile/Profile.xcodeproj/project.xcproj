@@ -1,0 +1,47 @@
+{
+  "default-configuration": "Release",
+  "configurations": [
+    "Release",
+  ],
+  "localizations": {
+    "development": "en",
+    "supported": [
+      "Base",
+    ],
+  },
+  "files": [
+    { "path": "main.c", "target-membership": [ "Profile/compile-sources" ] },
+    {
+      "kind": "group",
+      "name": "Products",
+      "children": [
+        { "path": "<PRODUCTS>/Profile.app", "id": "5B1E0C7A2F4D4E0000000001", "type": "wrapper.application", "index": false },
+      ],
+    },
+  ],
+  "targets": [
+    {
+      "name": "Profile",
+      "id": "5B1E0C7A2F4D4E0000000002",
+      "product": "Products/Profile.app",
+      "product-type": "application",
+      "build-phases": [
+        "compile-sources",
+      ],
+      "build-settings": {
+        "CODE_SIGN_IDENTITY": "Apple Development",
+        "CODE_SIGN_STYLE": "Automatic",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.twarge.app.dimensional.preview",
+        "SUPPORTED_PLATFORMS": "iphoneos",
+      },
+    },
+  ],
+  "build-settings": {
+    "ALWAYS_SEARCH_USER_PATHS": "NO",
+    "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
+    "PRODUCT_NAME": "$(TARGET_NAME)",
+    "SDKROOT": "iphoneos",
+  },
+  "last-upgrade": "27.2",
+}
